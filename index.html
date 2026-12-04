@@ -707,12 +707,12 @@ draw(); drawer();
 /* ===== 开屏：SPLASH_MODE = daily（默认，每日首开一次）| always（每次）| first（只此生一次） ===== */
 (function(){
   var el=document.getElementById("splash"); if(!el) return;
-  var MODE="daily", K="bj_splash";
+  var MODE="always", K="bj_splash";   // always=每次打开都播；daily=每日首开；first=只一次
   try{
     var d=new Date(), today=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
     if(MODE==="daily" && localStorage.getItem(K)===today){ el.classList.add("done"); return; }
     if(MODE==="first" && localStorage.getItem(K)){ el.classList.add("done"); return; }
-    localStorage.setItem(K, MODE==="daily" ? today : "1");
+    if(MODE!=="always"){ localStorage.setItem(K, MODE==="daily" ? today : "1"); }
   }catch(e){}
   var gone=false;
   function off(){ if(gone) return; gone=true;
