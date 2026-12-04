@@ -5,18 +5,31 @@
   --red:#8a3427; --red2:#a8452f; --gold:#a8853f;
   --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","Noto Serif CJK SC","STSong",serif;
   --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --card:#fffdf7; --card2:#fffdf6; --navbg:rgba(251,247,238,.92);
+  --glow1:#fffdf6; --glow2:#f6efdf; --fz:1;
+  --splashbg:radial-gradient(120% 92% at 50% 18%,#fffdf7 0%,#f7f2e7 56%,#eee8d9 100%);
+  --splashink:#1c1a16;
+}
+html[data-theme="dark"]{
+  --paper:#17150f; --paper2:#221e17; --ink:#e9e3d4; --ink2:#c3baa6;
+  --mut:#918874; --line:#3a3327; --line2:#4b4234;
+  --red:#c86a4e; --red2:#d87b5d; --gold:#c8a15c;
+  --card:#1e1b15; --card2:#231f18; --navbg:rgba(23,21,15,.92);
+  --glow1:#241f17; --glow2:#1b1912;
+  --splashbg:radial-gradient(120% 92% at 50% 18%,#201d16 0%,#17150f 56%,#100e0a 100%);
+  --splashink:#e9e3d4;
 }
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font-family:var(--serif);
-  font-size:17px;line-height:1.95;-webkit-font-smoothing:antialiased;
-  background-image:radial-gradient(circle at 20% 0%,#fffdf6 0%,transparent 55%),
-  radial-gradient(circle at 90% 100%,#f6efdf 0%,transparent 45%);}
+  font-size:calc(17px * var(--fz,1));line-height:1.95;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 20% 0%,var(--glow1) 0%,transparent 55%),
+  radial-gradient(circle at 90% 100%,var(--glow2) 0%,transparent 45%);}
 .wrap{max-width:1000px;margin:0 auto;padding:0 28px}
 a{color:var(--red);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:50;background:rgba(251,247,238,.92);
+.nav{position:sticky;top:0;z-index:50;background:var(--navbg);
   backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav .inner{max-width:1000px;margin:0 auto;padding:12px 28px;display:flex;
   align-items:center;gap:20px;font-family:var(--sans);font-size:13.5px;letter-spacing:.06em}
@@ -51,8 +64,8 @@ h2{font-size:clamp(26px,3.6vw,34px);line-height:1.4;font-weight:600;letter-spaci
   border:1px solid var(--line2);color:var(--ink2);cursor:pointer;border-radius:2px;transition:.15s}
 .zod button span{display:block;font-family:var(--sans);font-size:11px;color:var(--mut);margin-top:3px;letter-spacing:.15em}
 .zod button:hover{border-color:var(--ink2);color:var(--ink)}
-.zod button.sel{background:#fff;border-color:var(--red);color:var(--red);box-shadow:inset 0 -2px 0 var(--red)}
-.result{border:1px solid var(--line);background:#fffdf6;padding:30px 32px;min-height:120px}
+.zod button.sel{background:var(--card2);border-color:var(--red);color:var(--red);box-shadow:inset 0 -2px 0 var(--red)}
+.result{border:1px solid var(--line);background:var(--card2);padding:30px 32px;min-height:120px}
 .result .lab{font-family:var(--sans);font-size:11.5px;letter-spacing:.28em;color:var(--mut)}
 .result .star{font-size:clamp(22px,3.2vw,30px);color:var(--red);margin:12px 0 6px;letter-spacing:.04em}
 .result p{font-size:15.5px;color:var(--ink2)}
@@ -67,9 +80,18 @@ h2{font-size:clamp(26px,3.6vw,34px);line-height:1.4;font-weight:600;letter-spaci
 .readerbar .grow{flex:1}
 .modebox{display:flex;align-items:center;gap:6px}
 .seglab{font-size:11px;color:var(--mut);white-space:nowrap}
-.fs{display:flex;border:1px solid var(--line2);border-radius:2px}
-.fs button{background:transparent;border:0;padding:6px 12px;font-family:var(--sans);cursor:pointer;color:var(--ink2)}
-.sutra{background:#fffdf7;border:1px solid var(--line);padding:52px 56px;box-shadow:0 1px 0 #fff inset}
+.tools{display:flex;align-items:center;gap:8px;flex:none}
+.fs{display:flex;border:1px solid var(--line2);border-radius:2px;overflow:hidden}
+.fs button{background:transparent;border:0;padding:6px 12px;font-family:var(--sans);cursor:pointer;
+  color:var(--ink2);font-size:13px;line-height:1.5;transition:background .15s,color .15s}
+.fs button:hover:not(:disabled){background:var(--paper2);color:var(--ink)}
+.fs button:disabled{opacity:.32;cursor:default}
+.fs button+button{border-left:1px solid var(--line2)}
+.dm{width:34px;height:30px;border:1px solid var(--line2);border-radius:2px;background:transparent;
+  color:var(--ink2);font-family:var(--sans);font-size:12.5px;cursor:pointer;line-height:1;
+  transition:background .15s,color .15s}
+.dm:hover{background:var(--paper2);color:var(--ink)}
+.sutra{background:var(--card);border:1px solid var(--line);padding:52px 56px;box-shadow:0 1px 0 var(--card2) inset}
 .sutra .stitle{text-align:center;font-size:26px;letter-spacing:.16em;color:var(--red);margin-bottom:8px}
 .sutra .snote{text-align:center;font-family:var(--sans);font-size:11.5px;color:var(--mut);letter-spacing:.12em;margin-bottom:40px}
 .shead{margin:38px 0 12px;color:var(--red);font-size:19px;letter-spacing:.08em;border-left:3px solid var(--red);padding-left:12px}
@@ -87,7 +109,7 @@ details.xj ol{margin:12px 0 0 20px;font-family:var(--sans);font-size:13px;line-h
 
 /* 实操 */
 .six{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.six div{background:#fffdf7;padding:26px 24px}
+.six div{background:var(--card);padding:26px 24px}
 .six dt{font-size:26px;color:var(--red);margin-bottom:8px}
 .six dd{font-size:14px;color:var(--ink2);line-height:1.85}
 .steps{margin-top:52px;border-top:1px solid var(--line)}
@@ -112,7 +134,7 @@ details.xj ol{margin:12px 0 0 20px;font-family:var(--sans);font-size:13px;line-h
 
 /* 日课 */
 .clock{display:grid;grid-template-columns:1fr 320px;gap:36px;align-items:start}
-.timer{border:1px solid var(--line);background:#fffdf7;padding:32px}
+.timer{border:1px solid var(--line);background:var(--card);padding:32px}
 .tbig{font-family:var(--sans);font-variant-numeric:tabular-nums;font-size:56px;letter-spacing:.06em;color:var(--ink);line-height:1.2}
 .cur{font-size:15px;color:var(--red);margin-top:6px;min-height:26px}
 .durs{display:flex;gap:8px;margin:20px 0 8px;flex-wrap:wrap}
@@ -137,7 +159,7 @@ details.xj ol{margin:12px 0 0 20px;font-family:var(--sans);font-size:13px;line-h
 .pr.now .box{border-color:var(--red)}
 .hd2{font-family:var(--sans);font-size:11.5px;letter-spacing:.26em;color:var(--red);margin-bottom:14px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:34px}
-.stats div{background:#fffdf7;padding:20px 18px}
+.stats div{background:var(--card);padding:20px 18px}
 .stats .v{font-family:var(--sans);font-size:30px;color:var(--red);font-variant-numeric:tabular-nums;line-height:1.2}
 .stats .k{font-family:var(--sans);font-size:11.5px;color:var(--mut);letter-spacing:.16em;margin-top:4px}
 .grid49{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:26px}
@@ -189,30 +211,52 @@ details.faq .a p+p{margin-top:12px}
   .navlinks{overflow-x:auto;scrollbar-width:none}
   .navlinks::-webkit-scrollbar{display:none}
   .fs{display:none}
+  .dm{width:32px;height:28px}
   .step .st{width:auto}
   .step .sd{display:none}
   section{padding:56px 0}
   .stats{grid-template-columns:repeat(2,1fr)}
 }
 
+/* ===== 字号跟随 --fz（正文类，不动控件/导航/图表） ===== */
+.lead{font-size:calc(17px * var(--fz,1))}
+.dek{font-size:calc(16px * var(--fz,1))}
+.result p{font-size:calc(15.5px * var(--fz,1))}
+.six dd{font-size:calc(14px * var(--fz,1))}
+.step .st{font-size:calc(19px * var(--fz,1))}
+.step .sd{font-size:calc(14px * var(--fz,1))}
+.shead{font-size:calc(19px * var(--fz,1))}
+.cols p,.cols li{font-size:calc(14.5px * var(--fz,1))}
+table.t td{font-size:calc(14.5px * var(--fz,1))}
+table.t td.w{font-size:calc(17px * var(--fz,1))}
+details.faq summary{font-size:calc(17px * var(--fz,1))}
+details.faq .a{font-size:calc(15.5px * var(--fz,1))}
+.pstep p{font-size:calc(14px * var(--fz,1))}
+.pstep .pt{font-size:calc(17px * var(--fz,1))}
+/* 打印一律回白纸黑字 */
+@media print{
+  html[data-theme="dark"]{--paper:#fff;--paper2:#fff;--ink:#1d1b16;--ink2:#4a4437;
+    --mut:#7d7461;--line:#ddd2b9;--line2:#c9bda1;--card:#fff;--card2:#fff;--navbg:#fff}
+}
+
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;
-  border:1px solid var(--line);background:#fffdf7;padding:24px 24px 22px}
+  border:1px solid var(--line);background:var(--card);padding:24px 24px 22px}
 .fi{display:flex;flex-direction:column;gap:7px;font-family:var(--sans);font-size:11.5px;
   letter-spacing:.1em;color:var(--mut)}
 .fi.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:10px;letter-spacing:.04em}
 .fi input[type=text],.fi input[type=number],.fi select{font-family:var(--serif);font-size:16px;
-  color:var(--ink);background:#fff;border:1px solid var(--line2);padding:9px 11px;border-radius:2px;outline:none}
+  color:var(--ink);background:var(--card);border:1px solid var(--line2);padding:9px 11px;border-radius:2px;outline:none}
 .fi input:focus,.fi select:focus{border-color:var(--red)}
 .fbtn{display:flex;gap:12px;margin-top:18px}
 .fbtn button{border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:11px 26px;
   font-family:var(--sans);font-size:13px;letter-spacing:.14em;cursor:pointer;border-radius:2px}
 .fbtn button.ghost{background:transparent;color:var(--ink2);border-color:var(--line2)}
-.confirm{margin-top:26px;border:1px solid var(--red);background:#fffdf6;padding:26px 28px}
+.confirm{margin-top:26px;border:1px solid var(--red);background:var(--card2);padding:26px 28px}
 .confirm .rows{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;margin:6px 0 18px}
 .confirm .r{font-family:var(--sans);font-size:12px;color:var(--mut);letter-spacing:.08em}
 .confirm .r b{display:block;font-family:var(--serif);font-size:19px;color:var(--ink);letter-spacing:.04em;margin-top:4px;font-weight:400}
 .confirm .r b.hi{color:var(--red)}
-.plan{margin-top:30px;border:1px solid var(--line);background:#fffdf7;padding:32px 34px}
+.plan{margin-top:30px;border:1px solid var(--line);background:var(--card);padding:32px 34px}
 .plan .ph-head{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:22px}
 .plan .ph-head h3{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--red);letter-spacing:.05em;margin-bottom:10px}
 .plan .ph-head p{font-family:var(--sans);font-size:12.5px;color:var(--ink2);line-height:2;letter-spacing:.04em}
@@ -243,7 +287,7 @@ details.faq .a p+p{margin-top:12px}
 .plist{overflow:hidden}
 .seg,.fs{flex:none}
 .step.open .st{color:var(--red)}
-.step.open{background:#fffdf6}
+.step.open{background:var(--card2)}
 table.t td.sc{font-family:var(--sans);font-size:11.5px;color:var(--mut);width:132px}
 .c49{color:#8f8571}
 .grid49{grid-template-columns:repeat(auto-fill,minmax(40px,1fr));max-width:520px}
@@ -254,12 +298,12 @@ table.t td{vertical-align:top}
 /* ===== 开屏（每日首次） ===== */
 #splash{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;
   align-items:center;justify-content:center;
-  background:radial-gradient(120% 92% at 50% 18%,#fffdf7 0%,#f7f2e7 56%,#eee8d9 100%);
+  background:var(--splashbg);
   cursor:pointer;-webkit-tap-highlight-color:transparent;
   padding:calc(24px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));
   animation:splashOut .5s ease-in 1.45s both}
 #splash.done{display:none}
-#splash .sline{font-family:var(--serif);color:#1c1a16;
+#splash .sline{font-family:var(--serif);color:var(--splashink);
   font-size:clamp(17px,6vw,29px);letter-spacing:.16em;line-height:2.05;text-align:center;
   animation:splashIn .55s cubic-bezier(.2,.7,.2,1) both}
 #splash .sseal{margin-top:clamp(18px,4.2vw,28px);
@@ -281,7 +325,16 @@ table.t td{vertical-align:top}
   #splash{animation:splashOut .4s linear 1.2s both}
 }
 @media print{#splash{display:none !important}}
-</style></head><body data-mode='t'>
+</style><script>
+/* 首屏前落地主题与字号，避免闪白 */
+(function(){
+  try{
+    if(localStorage.getItem("bj_theme")==="dark") document.documentElement.dataset.theme="dark";
+    var f=parseFloat(localStorage.getItem("bj_fz"));
+    if(f>=13&&f<=22) document.documentElement.style.setProperty("--fz",(f/17).toFixed(3));
+  }catch(e){}
+})();
+</script></head><body data-mode='t'>
 <div id="splash" aria-hidden="true">
   <div class="sline">人能常清静<br>天地悉皆归</div>
   <span class="sseal"><b>澄</b><b>一</b></span>
@@ -294,7 +347,7 @@ table.t td{vertical-align:top}
     <a href="#ke">日课</a><a href="#jing">经文</a><a href="#shu">名相</a>
     <a href="#wen">疑难</a><a href="#ben">底本</a>
   </div>
-  <div class="fs"><button data-f="-1">字−</button><button data-f="1">字＋</button></div>
+  <div class="tools"><div class="fs"><button data-f="-1" aria-label="缩小字号">字−</button><button data-f="1" aria-label="放大字号">字＋</button></div><button class="dm" id="dm" aria-label="明暗切换" title="明暗切换">夜</button></div>
 </div></div>
 
 <div class="wrap">
@@ -538,12 +591,31 @@ $$("#mode button").forEach(b=>b.onclick=()=>{
   $$("#mode button").forEach(x=>x.classList.remove("on")); b.classList.add("on");
   document.body.dataset.mode = b.dataset.m=="s" ? "s" : "t";
 });
-// 字号
+// 字号（本机记忆）
 let fs=17;
-$$(".fs button").forEach(b=>b.onclick=()=>{
-  fs=Math.max(13,Math.min(22,fs+Number(b.dataset.f)));
-  document.documentElement.style.setProperty("--fz",(fs/17).toFixed(2));
-});
+try{ const v=parseFloat(localStorage.getItem("bj_fz")); if(v>=13&&v<=22) fs=v; }catch(e){}
+function applyFs(){
+  document.documentElement.style.setProperty("--fz",(fs/17).toFixed(3));
+  $$(".fs button").forEach(b=>{ const up=Number(b.dataset.f)>0;
+    const lim = up ? fs>=22 : fs<=13; b.disabled=lim; });
+  try{ localStorage.setItem("bj_fz",String(fs)); }catch(e){}
+}
+$$(".fs button").forEach(b=>b.onclick=()=>{ fs=Math.max(13,Math.min(22,fs+Number(b.dataset.f))); applyFs(); });
+applyFs();
+// 明暗（本机记忆）
+const dmBtn=$("#dm");
+function applyTheme(){
+  const dark = document.documentElement.dataset.theme==="dark";
+  if(dmBtn) dmBtn.textContent = dark ? "昼" : "夜";
+  document.documentElement.style.colorScheme = dark ? "dark" : "light";
+}
+if(dmBtn){ dmBtn.onclick=()=>{
+  const dark = document.documentElement.dataset.theme==="dark";
+  if(dark) delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme="dark";
+  try{ localStorage.setItem("bj_theme", dark?"light":"dark"); }catch(e){}
+  applyTheme();
+};}
+applyTheme();
 // 通读 / 诵读本
 $$("#view button").forEach(b=>b.onclick=()=>{
   $$("#view button").forEach(x=>x.classList.remove("on")); b.classList.add("on");
